@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cumple Nicol 🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#ff9ae6,#8fd3f4);
+}
+
+header{
+  background:#ff2ea6;
+  color:white;
+  padding:20px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.container{padding:15px;}
+
+.card{
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:15px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+h2{color:#ff2ea6;}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#ff2ea6;
+  color:white;
+  font-size:16px;
+  margin-top:10px;
+}
+
+.contador{
+  font-size:20px;
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// 🔐 CONTRASEÑA
+let passCorrecta = "nicol123";
+let pass;
+
+while(pass !== passCorrecta){
+  pass = prompt("🔒 Ingresa la contraseña");
+}
+
+alert("🎉 Bienvenido al cumple de Nicol");
+</script>
+
+<header>🎉 Cumple de Nicol 🎂</header>
+
+<div class="container">
+
+<!-- CONTADOR -->
+<div class="card">
+<h2>⏳ Cuenta regresiva</h2>
+<div id="contador" class="contador">Cargando...</div>
+</div>
+
+<!-- BIENVENIDA -->
+<div class="card">
+<h2>🌟 Bienvenidos</h2>
+<p>
+👋 ¡Hola a todos! Este es el cumple oficial 🎂💖<br><br>
+📅 Fecha: <b>3 de abril</b><br>
+🎉 Prepárate para un día increíble
+</p>
+</div>
+
+<!-- INFO -->
+<div class="card">
+<h2>📌 Información</h2>
+<p>
+📝 Invitaciones y recordatorios<br>
+🎁 Sorpresas exclusivas<br>
+🎉 Detalles del evento
+</p>
+</div>
+
+<!-- VIDEO -->
+<div class="card">
+<h2>🎥 Cómo ver el cumple</h2>
+<p>
+✅ Video en YouTube 🎬<br><br>
+Así todos pueden participar 💻✨
+</p>
+</div>
+
+<!-- CONFIRMAR -->
+<div class="card">
+<h2>🎯 Confirmar asistencia</h2>
+<button onclick="confirmar()">Confirmar por WhatsApp</button>
+</div>
+
+<!-- GRUPO -->
+<div class="card">
+<h2>💬 Grupo oficial</h2>
+<p>Si querés saber más o hablar:</p>
+<button onclick="grupo()">Ir al grupo</button>
+</div>
+
+<!-- FINAL -->
+<div class="card">
+<h2>🎊 Prepárate</h2>
+<p>
+🎲 Juegos<br>
+💌 Mensajes<br>
+🥳 Diversión<br><br>
+💖 ¡Será épico!
+</p>
+</div>
+
+</div>
+
+<script>
+
+// ⏳ CONTADOR
+const fechaCumple = new Date("April 3, 2026 00:00:00").getTime();
+
+setInterval(() => {
+  let ahora = new Date().getTime();
+  let diff = fechaCumple - ahora;
+
+  if(diff <= 0){
+    document.getElementById("contador").innerHTML = "🎉 ¡HOY ES EL CUMPLE! 🎂";
+    return;
+  }
+
+  let d = Math.floor(diff/(1000*60*60*24));
+  let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m = Math.floor((diff%(1000*60*60))/(1000*60));
+  let s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("contador").innerHTML =
+    d+"d "+h+"h "+m+"m "+s+"s";
+
+},1000);
+
+// BOTONES
+function confirmar(){
+  window.open("https://wa.me/5492974238465");
+}
+
+function grupo(){
+  window.open("https://chat.whatsapp.com/J5g6LEZCjEoA8vyXE7NEbk?mode=gi_t");
+}
+
+</script>
+
+</body>
+</html>
